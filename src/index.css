@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-canvas: #EEF1EE;
+    --bg-surface: #FFFFFF;
+    --bg-dial-well: #E4E9E5;
+    --bg-subtle: #E3E7E3;
+    --border-hairline: #D6DCD7;
+    --text-primary: #111817;
+    --text-secondary: #5A6562;
+    --accent-primary: #1B4D3E;
+    --accent-primary-hover: #143B2F;
+    --accent-primary-soft: rgba(27, 77, 62, 0.10);
+    --accent-milestone: #B86128;
+    --accent-milestone-soft: rgba(184, 97, 40, 0.12);
+    --shadow-elevated: 0 12px 32px -12px rgba(17, 24, 23, 0.08);
+    --shadow-dial: 0 10px 26px -8px rgba(27, 77, 62, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
+
+  .dark {
+    --bg-canvas: #0D1112;
+    --bg-surface: #151B1D;
+    --bg-dial-well: #1B2326;
+    --bg-subtle: #1E272A;
+    --border-hairline: #273236;
+    --text-primary: #F1F5F4;
+    --text-secondary: #94A3A0;
+    --accent-primary: #4ADE9A;
+    --accent-primary-hover: #34D38B;
+    --accent-primary-soft: rgba(74, 222, 154, 0.13);
+    --accent-milestone: #EAB364;
+    --accent-milestone-soft: rgba(234, 179, 100, 0.15);
+    --shadow-elevated: 0 12px 32px -12px rgba(0, 0, 0, 0.45);
+    --shadow-dial: 0 10px 28px -8px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    margin: 0;
+  }
+
+  html {
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: 'Outfit', 'Manrope', sans-serif;
+}
+
+.font-arabic {
+  font-family: 'Amiri', Georgia, serif;
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes tap-coordinate-ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.15);
+    opacity: 0.42;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.5);
+    opacity: 0;
+  }
+}
+
+.animate-tap-ripple {
+  animation: tap-coordinate-ripple 500ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tap-ripple {
+    animation: none;
+    opacity: 0;
+  }
+}
